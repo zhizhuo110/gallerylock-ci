@@ -9,6 +9,10 @@ on:
         description: "私有源码仓库的分支或 tag"
         required: false
         default: "main"
+      runner:
+        description: "runner 标签（macos-15-intel / macos-14 / macos-latest）"
+        required: false
+        default: "macos-15-intel"
 
 permissions:
   contents: read
@@ -19,7 +23,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ github.event.inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 45
 
     steps:
