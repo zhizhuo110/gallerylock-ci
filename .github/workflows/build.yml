@@ -28,13 +28,19 @@ jobs:
 
     steps:
       - name: Checkout private source
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ secrets.SRC_REPO }}
-          token: ${{ secrets.SRC_TOKEN }}
-          ref: ${{ github.event.inputs.source_ref }}
-          path: src
-          persist-credentials: false
+        env:
+          SRC_REPO: ${{ secrets.SRC_REPO }}
+          SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
+          SRC_REF: ${{ github.event.inputs.source_ref }}
+        run: |
+          set -euo pipefail
+          test -n "$SRC_REPO"   || { echo "SRC_REPO secret is empty"; exit 1; }
+          test -n "$SRC_TOKEN"  || { echo "SRC_TOKEN secret is empty"; exit 1; }
+          echo "repo: $SRC_REPO (${#SRC_REPO} chars)  token: ${#SRC_TOKEN} chars"
+          git clone --quiet --depth 1 --branch "${SRC_REF:-main}" \
+            "https://x-access-token:${SRC_TOKEN}@github.com/${SRC_REPO}.git" src
+          rm -rf src/.git
+          ls -la src
 
       - name: Toolchain
         run: |
