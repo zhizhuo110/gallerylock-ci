@@ -37,9 +37,15 @@ jobs:
           test -n "$SRC_REPO"   || { echo "SRC_REPO secret is empty"; exit 1; }
           test -n "$SRC_TOKEN"  || { echo "SRC_TOKEN secret is empty"; exit 1; }
           echo "repo: $SRC_REPO (${#SRC_REPO} chars)  token: ${#SRC_TOKEN} chars"
-          git clone --quiet --depth 1 --branch "${SRC_REF:-main}" \
-            "https://x-access-token:${SRC_TOKEN}@github.com/${SRC_REPO}.git" src
-          rm -rf src/.git
+          REF="${SRC_REF:-main}"
+          curl -sSL --retry 3 --retry-delay 5 \
+            -H "Authorization: Bearer ${SRC_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -o /tmp/src.tar.gz \
+            "https://api.github.com/repos/${SRC_REPO}/tarball/${REF}"
+          file /tmp/src.tar.gz
+          mkdir -p src
+          tar -xzf /tmp/src.tar.gz -C src --strip-components=1
           ls -la src
 
       - name: Toolchain
