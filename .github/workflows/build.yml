@@ -38,12 +38,19 @@ jobs:
           test -n "$SRC_TOKEN"  || { echo "SRC_TOKEN secret is empty"; exit 1; }
           echo "repo: $SRC_REPO (${#SRC_REPO} chars)  token: ${#SRC_TOKEN} chars"
           REF="${SRC_REF:-main}"
-          curl -sSL --retry 3 --retry-delay 5 \
+          HTTP=$(curl -sSL --retry 3 --retry-delay 5 -w '%{http_code}' \
             -H "Authorization: Bearer ${SRC_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             -o /tmp/src.tar.gz \
-            "https://api.github.com/repos/${SRC_REPO}/tarball/${REF}"
-          file /tmp/src.tar.gz
+            "https://api.github.com/repos/${SRC_REPO}/tarball/${REF}")
+          echo "http=$HTTP"
+          if ! file /tmp/src.tar.gz | grep -q gzip; then
+            echo "--- response body (first 400 bytes) ---"
+            head -c 400 /tmp/src.tar.gz; echo
+            echo "--- rate limit ---"
+            curl -s -H "Authorization: Bearer ${SRC_TOKEN}" https://api.github.com/rate_limit | head -c 300; echo
+            exit 1
+          fi
           mkdir -p src
           tar -xzf /tmp/src.tar.gz -C src --strip-components=1
           ls -la src
