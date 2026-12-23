@@ -1,0 +1,75 @@
+name: build-ipa
+
+# 只在手动触发运行。不要加 pull_request / push 触发：
+# 公开仓库里的 workflow 若能被 fork 的 PR 触发，会带来 secret 外泄风险。
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "私有源码仓库的分支或 tag"
+        required: false
+        default: "main"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.SRC_REPO }}
+          token: ${{ secrets.SRC_TOKEN }}
+          ref: ${{ github.event.inputs.source_ref }}
+          path: src
+          persist-credentials: false
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: cd src && xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          cd src
+          xcodebuild \
+            -project GalleryLock.xcodeproj \
+            -scheme GalleryLock \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          cd src
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/GalleryLock.app out/Payload/
+          cd out
+          zip -qry GalleryLock-unsigned.ipa Payload
+          ls -lh GalleryLock-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: GalleryLock-ipa
+          path: src/out/GalleryLock-unsigned.ipa
+          retention-days: 7
