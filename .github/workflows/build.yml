@@ -1,0 +1,84 @@
+name: build-ipa
+
+# 公开壳仓：只放本工作流，真实代码用部署密钥从私有仓只读拉取。
+# 公开仓库的标准 runner 不消耗分钟额度，私有仓才按 macOS 10× 计费。
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "私有仓的分支或提交"
+        required: false
+        default: "main"
+      runner:
+        description: "runner 标签"
+        required: false
+        default: "macos-15-intel"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ${{ github.event.inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source (private, read-only deploy key)
+        uses: actions/checkout@v4
+        with:
+          repository: zhizhuo110/gallerylock
+          ref: ${{ github.event.inputs.ref || 'main' }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project GalleryLock.xcodeproj \
+            -scheme GalleryLock \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log
+
+      - name: Package IPA
+        run: |
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/GalleryLock.app out/Payload/
+          cd out
+          zip -qry GalleryLock-unsigned.ipa Payload
+          ls -lh GalleryLock-unsigned.ipa
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 2
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: GalleryLock-ipa
+          path: out/GalleryLock-unsigned.ipa
+          retention-days: 7
