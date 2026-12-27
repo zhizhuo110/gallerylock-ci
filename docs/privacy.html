@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GalleryLock — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; }
+  h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px; }
+  h2 { font-size: 18px; margin-top: 36px; }
+  .sub { color: #777; font-size: 14px; margin: 0 0 28px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  .box { border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px; margin: 20px 0; }
+  code { background: #f3f3f3; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  hr { border: none; border-top: 1px solid #e6e6e6; margin: 44px 0; }
+  a { color: #0a7aff; }
+</style>
+</head>
+<body>
+<h1>GalleryLock Privacy Policy</h1>
+<p class="sub">Last updated: December 27, 2026</p>
+
+<div class="box">
+  <strong>The short version:</strong> your photos and videos stay on your iPhone, encrypted with a passcode only you know. We run no servers. We collect nothing. There are no ads, no analytics and no third-party trackers.
+</div>
+
+<h2>What the app stores, and where</h2>
+<ul>
+  <li><strong>Your media.</strong> Imported photos and videos are encrypted with AES-256-GCM and written to the app's own private storage on your device. Each file gets its own key, derived from the vault passcode you set.</li>
+  <li><strong>The vault passcode.</strong> Never stored in readable form. The key that unlocks your vault is protected by your passcode (600,000 rounds of PBKDF2) and kept in the iOS Keychain.</li>
+  <li><strong>The recovery code.</strong> If you create one, only a separate encrypted copy is kept. The code itself is shown once and never leaves your device.</li>
+  <li><strong>Settings.</strong> Preferences such as language, auto-lock timing and import behaviour live in the app's local preferences on your device.</li>
+</ul>
+
+<h2>What leaves your device</h2>
+<ul>
+  <li><strong>Nothing we can read.</strong> The app has no networking code for your media and does not upload anything to us.</li>
+  <li><strong>iCloud device backup (your choice, handled by iOS).</strong> If you use iCloud Backup, the app's encrypted vault folder is included in your device backup, like any other app's data. The contents stay encrypted; the key never leaves your device. You can turn this off in iOS Settings → your name → iCloud → iCloud Backup.</li>
+  <li><strong>Exports you start.</strong> When you export a backup or share a file, iOS hands the file to the destination you pick. That destination's own terms apply.</li>
+  <li><strong>Purchases.</strong> Payments are processed by Apple. We receive only the fact that a purchase exists — never your name, card or address.</li>
+</ul>
+
+<h2>Permissions the app asks for</h2>
+<ul>
+  <li><strong>Photos</strong> — to import items into the vault, and, if you choose, to delete the originals from your library afterwards. Deletion always asks first.</li>
+  <li><strong>Camera</strong> — only if you shoot directly into the vault. Recording video uses the camera only; the app does not record audio.</li>
+  <li><strong>Face ID / Touch ID</strong> — an optional shortcut. Biometric data is handled by iOS; the app only learns whether authentication succeeded.</li>
+</ul>
+
+<h2>Analytics, ads and tracking</h2>
+<p>None. The app contains no analytics SDK, no advertising SDK, no crash-reporting SDK and no tracking technology. We do not build profiles and we do not sell data.</p>
+
+<h2>Data retention and deletion</h2>
+<ul>
+  <li>Items you delete go to the in-app trash and are permanently removed after 30 days, or immediately when you empty the trash.</li>
+  <li>Deleting the app removes its encrypted vault from your device. Copies inside an iCloud device backup are governed by Apple's backup retention.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The app is not directed to children under 13 and we do not knowingly collect information from anyone, including children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: open an issue at <a href="https://github.com/zhizhuo110/gallerylock-ci/issues">github.com/zhizhuo110/gallerylock-ci/issues</a>.</p>
+
+<hr>
+
+<h1>GalleryLock 隐私政策</h1>
+<p class="sub">最后更新：2026 年 12 月 27 日</p>
+
+<div class="box">
+  <strong>一句话：</strong>照片和视频只留在你的 iPhone 上，用只有你知道的密码加密。我们没有服务器，不收集任何数据，没有广告、统计和第三方追踪。
+</div>
+
+<h2>数据存在哪里</h2>
+<ul>
+  <li><strong>媒体文件。</strong>导入的照片和视频用 AES-256-GCM 加密后写入 App 自己的私有目录，每个文件独立密钥，密钥由你设置的库密码派生。</li>
+  <li><strong>库密码。</strong>不以可读形式保存。解锁用的密钥经 60 万轮 PBKDF2 由密码派生，存放在 iOS 钥匙串里。</li>
+  <li><strong>恢复码。</strong>如果你生成了恢复码，只保存一份单独的加密副本；恢复码本身只显示一次，不离开设备。</li>
+  <li><strong>设置项。</strong>语言、自动锁定时间、导入行为等偏好保存在本机。</li>
+</ul>
+
+<h2>什么会离开设备</h2>
+<ul>
+  <li><strong>我们读不到任何内容。</strong>App 没有上传媒体的代码，也不向我们传输数据。</li>
+  <li><strong>iCloud 整机备份（由你决定，由 iOS 执行）。</strong>开启 iCloud 备份时，App 的加密库目录和其它 App 数据一样进入备份，内容始终是密文，密钥不离开设备。可在系统设置里关闭。</li>
+  <li><strong>你主动发起的导出。</strong>导出备份或分享文件时，由 iOS 交给你选择的目标，目标方的条款适用。</li>
+  <li><strong>购买。</strong>支付由 Apple 处理，我们只知道"购买存在"，拿不到姓名、卡号或地址。</li>
+</ul>
+
+<h2>会申请的权限</h2>
+<ul>
+  <li><strong>照片</strong>——导入到库里；如你选择，导入后删除相册原件（每次都会先询问）。</li>
+  <li><strong>相机</strong>——直接拍照/录像入库时使用。录像只录画面，不录声音。</li>
+  <li><strong>Face ID / Touch ID</strong>——可选快捷方式，生物信息由 iOS 处理，App 只知道验证是否通过。</li>
+</ul>
+
+<h2>统计、广告与追踪</h2>
+<p>都没有。App 不含统计 SDK、广告 SDK、崩溃上报 SDK 或任何追踪技术。我们不做用户画像，也不出售数据。</p>
+
+<h2>保留与删除</h2>
+<ul>
+  <li>删除的条目进入 App 内回收站，30 天后自动彻底删除；清空回收站则立即删除。</li>
+  <li>删除 App 会同时删除设备上的加密库；iCloud 备份中的副本按 Apple 的备份保留规则处理。</li>
+</ul>
+
+<h2>儿童</h2>
+<p>本 App 不面向 13 岁以下儿童，我们也不会有意收集任何人的信息。</p>
+
+<h2>变更</h2>
+<p>政策如有变更，新版本会更新在本页并标注日期。</p>
+
+<h2>联系</h2>
+<p>关于本政策的问题，请在 <a href="https://github.com/zhizhuo110/gallerylock-ci/issues">github.com/zhizhuo110/gallerylock-ci/issues</a> 提 issue。</p>
+</body>
+</html>

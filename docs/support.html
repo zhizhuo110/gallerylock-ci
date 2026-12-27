@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GalleryLock — Support</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; }
+  h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px; }
+  h2 { font-size: 18px; margin-top: 34px; }
+  .sub { color: #777; font-size: 14px; margin: 0 0 26px; }
+  ul { padding-left: 20px; } li { margin: 6px 0; }
+  .box { border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px; margin: 20px 0; }
+  hr { border: none; border-top: 1px solid #e6e6e6; margin: 44px 0; }
+  a { color: #0a7aff; }
+</style>
+</head>
+<body>
+<h1>GalleryLock Support</h1>
+<p class="sub">A private photo vault for iPhone. Encrypted on device, no servers.</p>
+
+<h2>Getting started</h2>
+<ul>
+  <li>Set a 6-digit vault passcode on first launch. It is separate from your iPhone passcode.</li>
+  <li>Import with the plus button, or shoot straight into the vault with the camera.</li>
+  <li>After importing from Photos, the app offers to delete the originals. It always asks first; nothing is removed silently.</li>
+</ul>
+
+<h2>I forgot my passcode</h2>
+<div class="box">Use the recovery code you saved when the app offered it. Without either the passcode or the recovery code, the vault cannot be opened — there is no server, no backdoor and no way for us to reset it. That is the point of the design, and it is also the only honest answer.</div>
+
+<h2>Where are my files stored?</h2>
+<p>In the app's private storage on this iPhone, encrypted with AES-256-GCM. Each photo or video has its own key. Nothing is uploaded to us.</p>
+
+<h2>What happens if I lose my phone?</h2>
+<p>If you use iCloud Backup, the encrypted vault is part of your device backup; restoring the device restores the vault, and your passcode still opens it. You can also export an encrypted <code>.glbackup</code> file any time from Settings → Backup &amp; Restore and keep it somewhere you trust.</p>
+
+<h2>Video playback / export</h2>
+<ul>
+  <li>Videos play by decrypting on the fly, so a long video does not create a second copy on disk.</li>
+  <li>Exports can strip location and camera metadata from photos (on by default). Videos are exported unchanged.</li>
+</ul>
+
+<h2>Purchases and refunds</h2>
+<p>The lifetime unlock is a one-time purchase handled by Apple. Refunds are handled by Apple as well: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. After reinstalling, use “Restore purchase” on the paywall.</p>
+
+<h2>Contact</h2>
+<p>Report a bug or ask a question: <a href="https://github.com/zhizhuo110/gallerylock-ci/issues">github.com/zhizhuo110/gallerylock-ci/issues</a></p>
+<p>Privacy policy: <a href="./privacy.html">privacy.html</a></p>
+
+<hr>
+
+<h1>GalleryLock 支持</h1>
+<p class="sub">iPhone 上的私密相册：本机加密，没有服务器。</p>
+
+<h2>开始使用</h2>
+<ul>
+  <li>首次进入设置 6 位库密码，它与手机锁屏密码相互独立。</li>
+  <li>用加号导入，或直接用相机拍照/录像入库。</li>
+  <li>从相册导入后会询问是否删除原件，每次都会先问，不会静默删除。</li>
+</ul>
+
+<h2>密码忘了</h2>
+<div class="box">用当时保存的恢复码。密码和恢复码都没有，库就打不开了——我们没有服务器、没有后门，也无法帮你重置。这是设计本身，也是唯一诚实的回答。</div>
+
+<h2>文件存在哪</h2>
+<p>存在这台 iPhone 的 App 私有目录里，AES-256-GCM 加密，每个文件独立密钥，不上传。</p>
+
+<h2>手机丢了怎么办</h2>
+<p>开启 iCloud 备份时，加密库随整机备份，恢复设备后库还在、密码仍然能开。也可以随时在「设置 → 备份与恢复」导出一份加密的 <code>.glbackup</code> 自己保管。</p>
+
+<h2>视频与导出</h2>
+<ul>
+  <li>视频边播边解密，长视频不会在磁盘上多出一份副本。</li>
+  <li>导出照片时可去掉位置与相机信息（默认开）；视频按原样导出。</li>
+</ul>
+
+<h2>购买与退款</h2>
+<p>终身解锁由 Apple 处理的一次性购买。退款也在 Apple 侧：<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>。重装后在付费墙点「恢复购买」。</p>
+
+<h2>联系</h2>
+<p>反馈问题：<a href="https://github.com/zhizhuo110/gallerylock-ci/issues">github.com/zhizhuo110/gallerylock-ci/issues</a></p>
+<p>隐私政策：<a href="./privacy.html">privacy.html</a></p>
+</body>
+</html>
