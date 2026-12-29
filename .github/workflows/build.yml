@@ -30,7 +30,7 @@ jobs:
       - name: Checkout source (private, read-only deploy key)
         uses: actions/checkout@v4
         with:
-          repository: PRIVATE_REPO
+          repository: ${{ secrets.SRC_REPO }}
           ref: ${{ github.event.inputs.ref || 'main' }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
 
