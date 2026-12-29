@@ -34,7 +34,7 @@ jobs:
       - name: Checkout source (private, read-only deploy key)
         uses: actions/checkout@v4
         with:
-          repository: zhizhuo110/gallerylock
+          repository: ${{ secrets.SRC_REPO }}
           ref: ${{ github.event.inputs.ref || 'main' }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
 
