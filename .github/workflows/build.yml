@@ -13,6 +13,10 @@ on:
         description: "runner 标签"
         required: false
         default: "macos-15-intel"
+      internal:
+        description: "true=侧载包（含「内测解锁」，绝不能上传 App Store）；false=上架用包（无内测解锁）"
+        required: false
+        default: "true"
 
 permissions:
   contents: read
@@ -30,7 +34,7 @@ jobs:
       - name: Checkout source (private, read-only deploy key)
         uses: actions/checkout@v4
         with:
-          repository: ${{ secrets.SRC_REPO }}
+          repository: zhizhuo110/gallerylock
           ref: ${{ github.event.inputs.ref || 'main' }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
 
@@ -45,29 +49,53 @@ jobs:
       - name: Generate project
         run: xcodegen generate
 
+      # internal=true：带 -DINTERNAL_BUILD，多一个「内测解锁」按钮，供侧载测试。
+      # internal=false：不带任何额外条件编译，与 Xcode 归档出来的上架包一致。
       - name: Build (unsigned)
+        env:
+          INTERNAL: ${{ github.event.inputs.internal }}
         run: |
           set -o pipefail
-          xcodebuild \
-            -project GalleryLock.xcodeproj \
-            -scheme GalleryLock \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath build \
-            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) INTERNAL_BUILD' \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee build.log
+          echo "internal=${INTERNAL:-true}"
+          if [ "${INTERNAL:-true}" = "true" ]; then
+            echo "::warning::这个包含「内测解锁」，只能侧载，绝不能上传 App Store"
+            xcodebuild \
+              -project GalleryLock.xcodeproj \
+              -scheme GalleryLock \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              -derivedDataPath build \
+              SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) INTERNAL_BUILD' \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build 2>&1 | tee build.log
+          else
+            xcodebuild \
+              -project GalleryLock.xcodeproj \
+              -scheme GalleryLock \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build 2>&1 | tee build.log
+          fi
 
       - name: Package IPA
+        env:
+          INTERNAL: ${{ github.event.inputs.internal }}
         run: |
+          NAME=GalleryLock-unsigned
+          if [ "${INTERNAL:-true}" = "true" ]; then NAME=GalleryLock-unsigned-internal; fi
           mkdir -p out/Payload
           cp -R build/Build/Products/Release-iphoneos/GalleryLock.app out/Payload/
           cd out
-          zip -qry GalleryLock-unsigned.ipa Payload
-          ls -lh GalleryLock-unsigned.ipa
+          zip -qry "$NAME.ipa" Payload
+          ls -lh "$NAME.ipa"
 
       - name: Upload build log
         if: always()
@@ -77,9 +105,20 @@ jobs:
           path: build.log
           retention-days: 2
 
+      - name: Resolve artifact name
+        id: names
+        env:
+          INTERNAL: ${{ github.event.inputs.internal }}
+        run: |
+          if [ "${INTERNAL:-true}" = "true" ]; then
+            echo "ipa=GalleryLock-ipa-internal" >> "$GITHUB_OUTPUT"
+          else
+            echo "ipa=GalleryLock-ipa" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: GalleryLock-ipa
-          path: out/GalleryLock-unsigned.ipa
+          name: ${{ steps.names.outputs.ipa }}
+          path: out/*.ipa
           retention-days: 7
