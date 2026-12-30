@@ -23,3 +23,21 @@ Actions → `build-ipa` → Run workflow → 跑完在 Artifacts 里下载 `Gall
 ## 换 token
 
 如果怀疑泄露，直接在 GitHub 设置里吊销，然后更新 `SRC_TOKEN`。源码不受影响。
+
+## 上架包（release.yml）
+
+`build.yml` 只出**未签名**侧载包。要出能提审的包，走 `release.yml`（同样只手动触发）：
+
+1. Settings → Secrets 里补这几项：
+   - `BUILD_CERT_P12_BASE64` / `P12_PASSWORD`：Apple Distribution 证书
+   - `PROFILE_BASE64` / `PROFILE_NAME`：App Store 描述文件及其中 Name 字段
+   - `TEAM_ID`
+   - `ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_KEY_P8_BASE64`：App Store Connect API Key
+2. Actions → release-ipa → Run workflow，`upload=true` 时直接推到 App Store Connect。
+
+产物里会带 `codesign.log`，没看到 `Authority=Apple Distribution` 就说明签名没成，脚本会直接失败而不是产出一个假的上架包。
+
+## 静态页面（docs/）
+
+`privacy.html` / `support.html` / `index.html` 由 GitHub Pages 从 `docs/` 目录发布。
+**这个仓库不要改名、不要转私有、不要动 `docs/` 路径**：App Store Connect 里填的隐私政策 URL 就指向这里，一旦 404 变成审核问题。
